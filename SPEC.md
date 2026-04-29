@@ -91,47 +91,47 @@ Each step is an AI conversation + tangible deliverables.
 ## Features
 
 ### Brand Agent
-- [ ] Chat interview: industry, style preferences, target audience
-- [ ] Generate 5 brand name options
-- [ ] Client picks or iterates
-- [ ] Generate SVG logo (color + b/w variants)
-- [ ] Download logo package (SVG, PNG)
+- [x] Chat interview: industry, style preferences, target audience
+- [x] Generate 5 brand name options
+- [x] Client picks or iterates
+- [x] Generate SVG logo (color + b/w variants)
+- [x] Download logo package (SVG, PNG)
 
 ### Website Agent
-- [ ] Ask about website needs (pages, features, style)
-- [ ] Generate landing page HTML/CSS
-- [ ] Generate full website based on brand
-- [ ] Preview in iframe
-- [ ] Download as ZIP
+- [x] Ask about website needs (pages, features, style)
+- [x] Generate landing page HTML/CSS
+- [x] Generate full website based on brand
+- [x] Preview in iframe
+- [x] Download as ZIP
 
 ### Social Agent
-- [ ] Ask about Instagram goals
-- [ ] Generate content strategy
-- [ ] Create 30-day content calendar
-- [ ] Generate 10 sample captions
-- [ ] Hashtag strategy
+- [x] Ask about Instagram goals
+- [x] Generate content strategy
+- [x] Create 30-day content calendar
+- [x] Generate 10 sample captions
+- [x] Hashtag strategy
 
 ### Finance Agent
-- [ ] Product ideas based on brand
-- [ ] Pricing calculator (cost + margin)
-- [ ] Loan options (SBA, personal, crowdfunding)
-- [ ] Revenue projections
+- [x] Product ideas based on brand
+- [x] Pricing calculator (cost + margin)
+- [x] Loan options (SBA, personal, crowdfunding)
+- [x] Revenue projections
 
 ### Business Agent
-- [ ] Generate full business plan PDF
-- [ ] Next steps checklist
-- [ ] Milestone tracker
-- [ ] Resource links
+- [x] Generate full business plan PDF
+- [x] Next steps checklist
+- [x] Milestone tracker
+- [x] Resource links
 
 ---
 
 ## Technical Stack
 
 - **Frontend:** Next.js 14 (App Router), React, Tailwind
-- **AI:** OpenAI GPT-4o via LiteLLM proxy
+- **AI:** Google Gemini via OpenClaw / Direct API
 - **Logo Gen:** React SVG generation + export
 - **Website Gen:** HTML/CSS string generation
-- **Storage:** Client workspaces in `/brandforge/clients/{clientId}/`
+- **Storage:** Client workspaces in localStorage + file system
 - **Auth:** Simple session-based (email intake)
 
 ---
@@ -142,27 +142,21 @@ brandforge/
 ├── app/
 │   ├── page.tsx              # Landing
 │   ├── studio/
-│   │   └── [clientId]/      # Client workspace
-│   │       ├── page.tsx      # Main dashboard
-│   │       ├── brand.tsx     # Brand agent
-│   │       ├── website.tsx    # Website agent
-│   │       ├── social.tsx    # Social agent
-│   │       ├── finance.tsx   # Finance agent
-│   │       └── plan.tsx      # Business plan
+│   │   └── [clientId]/
+│   │       └── page.tsx      # Main dashboard + all agent logic
 │   └── components/
-│       ├── AgentChat.tsx
-│       ├── LogoGenerator.tsx
-│       ├── WebsitePreview.tsx
-│       ├── ProgressTracker.tsx
-│       └── QuickReplies.tsx
+│       ├── AgentChat.tsx     # Chat interface component
+│       ├── LogoGenerator.tsx # SVG logo generation
+│       ├── WebsitePreview.tsx # Website iframe preview
+│       └── ProgressTracker.tsx
 ├── lib/
 │   ├── agents/
-│   │   ├── brand.ts
-│   │   ├── website.ts
-│   │   ├── social.ts
-│   │   ├── finance.ts
-│   │   └── business.ts
-│   └── utils.ts
+│   │   ├── brand.ts          # Brand name + logo generation
+│   │   ├── website.ts        # Website HTML generation
+│   │   ├── social.ts         # Instagram content generation
+│   │   ├── finance.ts        # Financial calculators
+│   │   └── business.ts        # Business plan generation
+│   └── utils.ts              # Shared utilities
 └── package.json
 ```
 
