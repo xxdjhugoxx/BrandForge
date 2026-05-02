@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferrari Cabinets | Custom Cabinetry in Pompano Beach</title>
+  <meta name="description" content="Premium custom cabinets in Pompano Beach, FL. Custom built, supplied, and installed. Free estimates.">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Open Sans', sans-serif; background: #1A1A2E; color: #fff; line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+
+    /* Header */
+    header { background: #1A1A2E; padding: 20px 5%; border-bottom: 2px solid #D4AF37; }
+    .header-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .logo { display: flex; align-items: center; gap: 15px; }
+    .logo svg { width: 60px; height: 50px; }
+    .logo-text { font-family: Georgia, serif; font-size: 28px; color: #D4AF37; font-weight: bold; }
+    .tagline { font-size: 12px; color: #888; letter-spacing: 3px; text-transform: uppercase; }
+    nav { display: flex; gap: 25px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; font-size: 14px; transition: color 0.3s; }
+    nav a:hover { color: #D4AF37; }
+    .cta-btn { background: linear-gradient(135deg, #D4AF37, #FFD700); color: #1A1A2E; padding: 12px 25px; border-radius: 5px; font-weight: 700; text-decoration: none; transition: transform 0.3s; }
+    .cta-btn:hover { transform: scale(1.05); }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, #1A1A2E 0%, #2D2D2D 100%); padding: 80px 5%; text-align: center; }
+    .hero h1 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 20px; }
+    .hero h1 span { color: #D4AF37; }
+    .hero p { font-size: 18px; color: #aaa; max-width: 600px; margin: 0 auto 30px; }
+    .hero-badges { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 30px; }
+    .badge { background: rgba(212,175,55,0.1); border: 1px solid #D4AF37; padding: 10px 20px; border-radius: 50px; font-size: 14px; }
+
+    /* Services */
+    .services { padding: 80px 5%; background: #2D2D2D; }
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .section-title h2 { font-size: 36px; margin-bottom: 10px; }
+    .section-title h2 span { color: #D4AF37; }
+    .section-title p { color: #888; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .service-card { background: #1A1A2E; border-radius: 10px; padding: 30px; border: 1px solid #333; transition: border-color 0.3s, transform 0.3s; }
+    .service-card:hover { border-color: #D4AF37; transform: translateY(-5px); }
+    .service-icon { font-size: 40px; margin-bottom: 20px; }
+    .service-card h3 { color: #D4AF37; margin-bottom: 15px; font-size: 22px; }
+    .service-card p { color: #aaa; font-size: 15px; margin-bottom: 15px; }
+    .service-price { font-size: 14px; color: #666; }
+
+    /* Portfolio Preview */
+    .portfolio { padding: 80px 5%; }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .portfolio-item { background: #2D2D2D; border-radius: 10px; height: 200px; display: flex; align-items: center; justify-content: center; border: 1px solid #333; }
+    .portfolio-item span { color: #555; font-size: 14px; }
+
+    /* About */
+    .about { padding: 80px 5%; background: #2D2D2D; }
+    .about-content { max-width: 800px; margin: 0 auto; text-align: center; }
+    .about-content h2 { font-size: 36px; margin-bottom: 20px; }
+    .about-content h2 span { color: #D4AF37; }
+    .about-content p { color: #aaa; margin-bottom: 20px; font-size: 17px; }
+
+    /* Contact */
+    .contact { padding: 80px 5%; }
+    .contact-wrapper { max-width: 600px; margin: 0 auto; }
+    .contact h2 { text-align: center; margin-bottom: 30px; font-size: 36px; }
+    .contact h2 span { color: #D4AF37; }
+    form { display: flex; flex-direction: column; gap: 20px; }
+    input, textarea, select { background: #2D2D2D; border: 1px solid #444; padding: 15px; border-radius: 8px; color: #fff; font-size: 16px; width: 100%; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #D4AF37; }
+    textarea { min-height: 120px; resize: vertical; }
+    .submit-btn { background: linear-gradient(135deg, #D4AF37, #FFD700); color: #1A1A2E; padding: 18px; border: none; border-radius: 8px; font-size: 18px; font-weight: 700; cursor: pointer; transition: transform 0.3s; }
+    .submit-btn:hover { transform: scale(1.02); }
+    .contact-info { text-align: center; margin-top: 40px; color: #888; }
+    .contact-info p { margin-bottom: 10px; }
+
+    /* Footer */
+    footer { background: #1A1A2E; padding: 30px 5%; text-align: center; border-top: 1px solid #333; }
+    footer p { color: #555; font-size: 14px; }
+    footer a { color: #D4AF37; }
+
+    @media (max-width: 768px) {
+      .header-content { flex-direction: column; text-align: center; }
+      nav { justify-content: center; }
+      .hero-badges { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo">
+      <svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#D4AF37"/>
+            <stop offset="50%" style="stop-color:#FFD700"/>
+            <stop offset="100%" style="stop-color:#B8860B"/>
+          </linearGradient>
+        </defs>
+        <rect x="10" y="25" width="80" height="70" rx="4" fill="none" stroke="url(#gold)" stroke-width="3"/>
+        <rect x="20" y="35" width="25" height="50" rx="2" fill="none" stroke="url(#gold)" stroke-width="2"/>
+        <rect x="55" y="35" width="25" height="25" rx="2" fill="none" stroke="url(#gold)" stroke-width="2"/>
+        <rect x="55" y="65" width="25" height="20" rx="2" fill="none" stroke="url(#gold)" stroke-width="2"/>
+        <circle cx="70" cy="52" r="2" fill="url(#gold)"/>
+        <text x="110" y="55" font-family="Georgia, serif" font-size="52" font-weight="bold" fill="url(#gold)">Ferrari</text>
+        <text x="110" y="90" font-family="Arial, sans-serif" font-size="18" letter-spacing="8" fill="#FFFFFF">CABINETS</text>
+        <text x="300" y="100" font-family="Arial, sans-serif" font-size="11" fill="#D4AF37" text-anchor="middle">CUSTOM CABINETRY</text>
+      </svg>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="cta-btn">Free Estimate</a>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Custom Cabinets, <span>Ferrari Quality</span></h1>
+  <p>Premium custom cabinetry for Pompano Beach & Broward County. Custom built, supplied, and installed — at honest prices.</p>
+  <a href="#contact" class="cta-btn">Get Your Free Quote</a>
+  <div class="hero-badges">
+    <div class="badge">✅ Licensed & Insured</div>
+    <div class="badge">🏆 Free Estimates</div>
+    <div class="badge">⏱️ Fast Turnaround</div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-title">
+    <h2>Our <span>Services</span></h2>
+    <p>Everything you need for your cabinet project</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🪚</div>
+      <h3>Custom Cabinet Making</h3>
+      <p>Handcrafted cabinets built to your exact specifications. Any size, any style, any wood type.</p>
+      <div class="service-price">Starting at $8,000 (kitchen)</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚚</div>
+      <h3>Supply Only</h3>
+      <p>Buy cabinets directly from us and install yourself or hire your own contractor.</p>
+      <div class="service-price">Starting at $3,000</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Full Installation</h3>
+      <p>Complete project management — from测量 to installation. We handle everything.</p>
+      <div class="service-price">Starting at $1,500 (labor)</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚿</div>
+      <h3>Bathroom Vanities</h3>
+      <p>Custom vanities, medicine cabinets, and storage solutions for any bathroom.</p>
+      <div class="service-price">Starting at $1,500</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗄️</div>
+      <h3>Closet Systems</h3>
+      <p>Walk-in closets, reach-in closets, and custom storage solutions.</p>
+      <div class="service-price">Starting at $2,000</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>Kitchen Remodels</h3>
+      <p>Complete kitchen renovation services — cabinets, countertops, and more.</p>
+      <div class="service-price">Starting at $15,000</div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="section-title">
+    <h2>Our <span>Work</span></h2>
+    <p>Recent projects from Pompano Beach & Broward County</p>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item"><span>Custom Kitchen - Coral Springs</span></div>
+    <div class="portfolio-item"><span>Bathroom Vanity - Boca Raton</span></div>
+    <div class="portfolio-item"><span>Walk-in Closet - Parkland</span></div>
+    <div class="portfolio-item"><span>Kitchen Remodel - Fort Lauderdale</span></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-content">
+    <h2>About <span>Ferrari Cabinets</span></h2>
+    <p>With a passion for craftsmanship and an eye for detail, Ferrari Cabinets delivers premium custom cabinetry to homeowners across Pompano Beach and greater Broward County. We believe everyone deserves beautiful, functional cabinets at fair prices.</p>
+    <p>Owned and operated by Hugo Ferrari — a craftsman who treats every project like it's going in his own home.</p>
+    <p style="color: #D4AF37; font-size: 20px; margin-top: 30px;">🚗 Ferrari Quality. Honest Pricing.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-wrapper">
+    <h2>Get Your <span>Free Estimate</span></h2>
+    <form action="#" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <select name="service" required>
+        <option value="">Select Service</option>
+        <option value="custom-kitchen">Custom Kitchen Cabinets</option>
+        <option value="bathroom">Bathroom Vanity</option>
+        <option value="closet">Closet System</option>
+        <option value="installation">Installation Only</option>
+        <option value="supply">Supply Only (No Install)</option>
+        <option value="full-remodel">Full Kitchen Remodel</option>
+      </select>
+      <textarea name="details" placeholder="Tell us about your project (measurements, style preferences, timeline, etc.)"></textarea>
+      <input type="text" name="address" placeholder="Service Address (City)">
+      <button type="submit" class="submit-btn">Request Free Estimate</button>
+    </form>
+    <div class="contact-info">
+      <p>📍 Serving: Pompano Beach, Coral Springs, Boca Raton, Parkland, Fort Lauderdale</p>
+      <p>📞 (954) 555-0123 | ✉️ info@ferraricabinets.com</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ferrari Cabinets | Licensed & Insured | Pompano Beach, FL</p>
+</footer>
+
+</body>
+</html>
